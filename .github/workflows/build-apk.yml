@@ -1,0 +1,40 @@
+name: Build Mamradak APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          mkdir project
+          unzip mamradak_free_apk_builder.zip -d project
+          cd project/mamradak_apk_builder
+          cp -r ./* ../
+          cp -r ./.github ../.github 2>/dev/null || true
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        run: flutter pub get
+        working-directory: project/mamradak_apk_builder
+
+      - name: Build APK
+        run: flutter build apk --release
+        working-directory: project/mamradak_apk_builder
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mamradak-apk
+          path: project/mamradak_apk_builder/build/.apk
