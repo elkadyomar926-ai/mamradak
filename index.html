@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ممرضك - Nurse Care</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f7fb;
+  color: #17324d;
+}
+header {
+  background: #087dbb;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  border-radius: 0 0 25px 25px;
+}
+header h1 { margin: 0; font-size: 32px; }
+header p { margin-bottom: 0; }
+main {
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px #0001;
+}
+h2 { color: #087dbb; }
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ccd9e3;
+  border-radius: 9px;
+  font-size: 16px;
+  background: white;
+}
+textarea { resize: vertical; }
+button {
+  width: 100%;
+  border: 0;
+  background: #087dbb;
+  color: white;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+#result {
+  display: none;
+  margin-top: 15px;
+  padding: 15px;
+  background: #e5f7eb;
+  border-radius: 10px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #718096;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ممرضك ❤️</h1>
+  <p>Nurse Care</p>
+  <p>رعاية تمريضية آمنة وموثوقة</p>
+  <p>مطوبس والقرى التابعة لها</p>
+</header>
+
+<main>
+<div class="card">
+<h2>طلب خدمة تمريضية</h2>
+
+<form id="orderForm">
+
+<label>اسم المريض</label>
+<input id="name" required placeholder="اكتب اسمك">
+
+<label>رقم الهاتف</label>
+<input id="phone" type="tel" required placeholder="01xxxxxxxxx">
+
+<label>العنوان بالتفصيل</label>
+<textarea id="address" required placeholder="اكتب عنوانك"></textarea>
+
+<label>الخدمة المطلوبة</label>
+<select id="service" required>
+<option value="">اختر الخدمة</option>
+<option>قياس الضغط والسكر</option>
+<option>قياس الحرارة</option>
+<option>الحقن</option>
+<option>تغيير الغيار على الجروح</option>
+<option>متابعة المحاليل</option>
+<option>رعاية القسطرة</option>
+<option>رعاية كبار السن</option>
+<option>رعاية ما بعد العمليات</option>
+<option>التغذية الأنبوبية</option>
+<option>متابعة العلامات الحيوية</option>
+<option>رعاية مرضى الفراش</option>
+<option>متابعة مرضى السكر</option>
+<option>الرعاية التمريضية المنزلية</option>
+<option>خدمة أخرى</option>
+</select>
+
+<label>اختيار الممرض</label>
+<select id="nurse" required>
+<option value="">اختر</option>
+<option>ممرض</option>
+<option>ممرضة</option>
+<option>لا يوجد تفضيل</option>
+</select>
+
+<label>طريقة الدفع</label>
+<select id="payment" required>
+<option value="">اختر طريقة الدفع</option>
+<option>نقدي</option>
+<option>إلكتروني</option>
+</select>
+
+<button type="submit">إرسال الطلب</button>
+</form>
+
+<div id="result">
+<strong>تم تجهيز الطلب على هذا الجهاز.</strong>
+<p>هذه نسخة تجريبية، ولم يتم إرسال الطلب إلى ممرض أو الإدارة.</p>
+</div>
+</div>
+</main>
+
+<footer>
+ممرضك | Nurse Care © 2026
+</footer>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("result").style.display = "block";
+});
+</script>
+
+</body>
+</html>
